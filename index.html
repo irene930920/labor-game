@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>職場生存戰——下班了還是牛馬嗎？</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data/cases/game-data.js" defer></script>
+  <link rel="stylesheet" href="lab.css">
+  <script src="game.js" defer></script>
+  <script src="data/cases/挑戰卡.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><span>職場生存戰</span><span>消失的十五分鐘</span></header>
+  <main>
+    <section id="home" class="screen">
+      <div class="cover">
+        <img src="assets/遊戲封面.png" alt="黏土公仔與下班後的街景" width="1672" height="941">
+        <div class="cover-copy">
+          <h1 tabindex="-1" aria-label="職場生存戰——下班了還是牛馬嗎？"><small>職場生存戰</small><span>下班了還是</span><span>牛馬嗎？</span></h1>
+          <p>公開版採離線教學解析，不提供即時 AI 分析。</p>
+          <div class="actions"><button id="start">開始調查</button><button class="secondary" id="help">玩法說明</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="screen" hidden>
+      <div class="comic" id="comic">
+        <header class="comic-heading">
+          <h2 id="act-title" tabindex="-1"></h2>
+        </header>
+        <div class="comic-spread">
+          <figure class="comic-art">
+            <img id="scene-art" alt="">
+            <figcaption id="scene-time" hidden></figcaption>
+          </figure>
+          <div class="comic-panel" id="act-lines" role="region" aria-labelledby="act-title" tabindex="0"></div>
+        </div>
+        <div class="story-controls">
+          <button type="button" class="secondary" id="previous-act" disabled>返回上一幕</button>
+          <button type="button" id="next"></button>
+        </div>
+      </div>
+    </section>
+    <section id="investigation" class="screen" hidden>
+      <header class="section-head stage-banner">
+        <div class="stage-guide">
+          <figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure>
+          <div><h2 tabindex="-1">調查地圖</h2><p>牛牛下班後到底發生了什麼事？找齊五份證據，一起還原真相吧！</p></div>
+        </div>
+        <button class="secondary" id="notebook">證據簿 <span id="count" aria-live="polite">0 / 5</span></button>
+      </header>
+      <div class="board">
+        <div class="map">
+          <img src="assets/調查地圖.png" alt="微縮城市地圖，左方是公司，右上是商店，右下是住處" width="1536" height="1024">
+          <svg class="routes" viewBox="0 0 1536 1024" role="img" aria-label="公司至住處的平常路線經地圖下方。當日由公司先經商店，於返回平常道路之前發生事故。">
+            <path class="usual" d="M398 478 Q420 585 515 623 Q555 655 583 725 Q730 695 808 718 Q843 800 945 831"/>
+            <path class="traveled" d="M398 478 Q607 400 705 349 L770 276 Q894 289 904 362 Q911 410 985 426 Q922 460 887 518"/>
+            <path class="planned" d="M887 518 Q859 651 808 718 Q843 800 945 831"/>
+          </svg>
+          <button class="pin" style="--x:26%;--y:47%" data-evidence="E01">公司</button>
+          <button class="pin" style="--x:64%;--y:42%" data-evidence="E03">商店</button>
+          <button class="pin accident" style="--x:58%;--y:50.6%" data-evidence="E04">事故路口</button>
+          <button class="pin" style="--x:62%;--y:81%" data-evidence="E05">住處</button>
+          <button class="phone-token" data-evidence="E02"><svg class="phone-icon" viewBox="0 0 20 24" width="18" height="22" aria-hidden="true"><rect x="4" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 手機</button>
+        </div>
+      </div>
+      <ul class="legend"><li class="usual-key">平常路線</li><li class="traveled-key">當日已行經</li><li class="planned-key">事故後預計路線</li></ul>
+      <div class="actions"><button id="unlock" disabled>還原時間軸</button><span id="lock-note">集滿五份證據後開放</span></div>
+    </section>
+
+    <section id="timeline" class="screen" hidden>
+      <div class="panel timeline-board">
+        <header class="stage-banner stage-guide">
+          <figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure>
+          <div><h2 tabindex="-1">還原時間軸</h2><p>五份證據找齊了！從實際下班到事故，剛好十五分鐘。</p></div>
+        </header>
+        <ol class="timeline">
+          <li><img src="assets/辦公室.png" alt=""><time datetime="20:30">20:30</time><strong>實際下班</strong></li>
+          <li><img src="assets/下班途中.png" alt=""><time datetime="20:39">20:39</time><strong>購買晚餐</strong></li>
+          <li><img src="assets/事故現場.png" alt=""><time datetime="20:45">20:45</time><strong>發生事故</strong></li>
+        </ol>
+        <div class="actions"><button class="secondary" id="revisit">返回地圖</button><button id="reason">開始推理</button></div>
+      </div>
+    </section>
+
+    <section id="reasoning" class="screen" hidden>
+      <div class="section-head stage-banner reasoning-intro"><div class="stage-guide reasoning-guide"><figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure><div><h2 tabindex="-1">推理桌</h2><p id="step-guide">「先想想，這段路還算通勤嗎？」</p></div></div><button type="button" class="secondary" id="review">查看證據簿</button></div>
+      <ol class="step-track" aria-label="推理進度"><li>保險判斷</li><li>推理理由</li><li>公司補償</li></ol>
+      <form id="answers" novalidate>
+        <fieldset id="q1" class="card-deck"><legend>你認為牛牛這次車禍，還有可能受到職災保險保障嗎？</legend><div class="card-grid"></div></fieldset>
+        <fieldset id="reasons" class="card-deck" hidden><legend>選出支撐你判斷的理由，至少一張。</legend><div class="card-grid"></div></fieldset>
+        <fieldset id="q2" class="card-deck" hidden><legend>狐狸經理說公司沒有造成事故，因此不用補償。你認為？</legend><div class="card-grid"></div></fieldset>
+        <details id="extra-panel" class="panel" hidden>
+          <summary>補充說明（選填）</summary>
+          <label for="extra">想補充的事實或想法</label>
+          <textarea id="extra" name="extra" maxlength="100" rows="3" aria-describedby="extra-count"></textarea>
+          <small id="extra-count">0 / 100 字</small>
+        </details>
+        <p id="error" role="alert"></p>
+        <div class="actions reasoning-controls"><button type="button" class="secondary" id="back-step" hidden>上一步</button><button type="submit" id="step-next">下一步</button></div>
+      </form>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <article class="panel dialogue result-intro" id="result-intro">
+        <figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure>
+        <div><p class="eyebrow">證據 5 / 5</p><h2 tabindex="-1">牛馬權益守護者</h2><p class="offline" id="analysis-status" role="status">離線教學解析，非即時 AI 分析</p><p>「法律不只看有沒有打卡，還要理解那個時間、地點和行為的關係。」</p></div>
+      </article>
+      <section class="panel debrief" aria-labelledby="debrief-title">
+        <h3 id="debrief-title">玩家個人化回饋</h3>
+        <p class="feedback-mode" id="analysis-notice">依本次答案、勾選理由及相關證據套用固定提示。離線教學解析，非即時 AI 分析。</p>
+        <div id="feedback"></div>
+      </section>
+      <section class="law-classroom" aria-labelledby="classroom-title">
+        <header class="stage-banner stage-guide classroom-banner">
+          <figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure>
+          <div><h3 id="classroom-title">法克的法律小教室</h3><p>固定教學內容</p></div>
+        </header>
+        <div class="law-card-grid">
+          <article class="panel law-card">
+            <h4>下班後受傷，也可能是職災？</h4>
+            <p class="law-takeaway"><strong>有可能！</strong> 在合理的上下班時間及通勤路線上發生事故，可能受到職災保險保障。</p>
+            <div class="law-compare">
+              <div><h5>生活所必需</h5><p>途中為了生活所必需的事情繞路，仍有可能受保障。</p></div>
+              <div><h5>非必要的私人活動</h5><p>如果事故發生於非必要的私人活動，則可能排除。</p></div>
+            </div>
+            <p>判斷時要看<strong>為什麼繞路</strong>，以及路線和當時情況是否合理。</p>
+            <p class="law-reference"><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0050008" target="_blank" rel="noopener noreferrer">職業傷病審查準則第 4、17 條</a></p>
+          </article>
+          <article class="panel law-card">
+            <h4>所以，牛牛這次算不算職災？</h4>
+            <p class="law-takeaway"><strong>牛牛有相當理由主張職災保險保障，但仍須經過認定。</strong></p>
+            <div class="law-compare case-clues">
+              <div><h5>支持牛牛的線索</h5><ul><li>加班延誤晚餐。</li><li>只買便當和水。</li><li>預計多走約 <strong>700 公尺</strong>。</li><li>下班後 <strong>15 分鐘</strong>就發生事故。</li><li>購餐後朝住處行駛。</li></ul></div>
+              <div><h5>仍有疑問的地方</h5><ul><li>事故時還沒回到平常通勤道路。</li><li>是否有更近且仍營業的商店，尚未查明。</li></ul></div>
+            </div>
+            <p>買晚餐只是其中一項線索，最後仍由<strong>勞保局依證據審查</strong>。</p>
+          </article>
+          <article class="panel law-card">
+            <h4>牛牛可以拿到哪些保障？</h4>
+            <p class="law-takeaway"><strong>職災保險和雇主補償要分開判斷。</strong></p>
+            <div class="law-compare law-benefits">
+              <div><h5>保障一｜職災保險</h5><p>如果被認定為職業傷害，且正在治療、不能工作、未取得原有薪資，才可能請領職災傷病給付。</p>
+              <dl class="law-numbers"><div><dt>不能工作</dt><dd>14 天</dd></div><div><dt>符合要件時</dt><dd>第 4 天起</dd></div><div><dt>本案可能請領</dt><dd>11 日</dd></div></dl>
+              <p>若 14 天均符合要件，第 4 天到第 14 天共 11 天。</p><p class="law-reference"><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050031" target="_blank" rel="noopener noreferrer">災保法第 42 條</a></p></div>
+              <div><h5>保障二｜雇主補償</h5><p>狐狸經理說：「又不是公司撞到你的，公司為什麼要負責？」</p><p>雇主沒有造成事故，<strong>也可能有補償責任</strong>。勞基法第 59 條的職災補償不以雇主有過失為必要，但通勤事故是否在補償範圍，實務上仍有不同見解。</p><p class="law-reference"><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030001" target="_blank" rel="noopener noreferrer">勞基法第 59 條</a></p></div>
+            </div>
+          </article>
+          <article class="panel law-card">
+            <h4>遇到類似事情，我該怎麼辦？</h4>
+            <p class="law-takeaway"><strong>先把紀錄存下來，再找人協助。</strong></p>
+            <ol class="law-steps"><li><strong>留下證據</strong><p>保存打卡紀錄、工作訊息、發票及事故資料。</p></li><li><strong>保存醫療與薪資資料</strong><p>保留診斷證明、休養紀錄及薪資資料。</p></li><li><strong>尋求專業協助</strong><p>向勞保局詢問職災保險申請。和公司發生爭議時，可找地方勞工行政主管機關協助。</p></li></ol>
+            <p class="law-reference"><a href="https://announcement.mol.gov.tw/Contact" target="_blank" rel="noopener noreferrer">各地勞工行政主管機關聯絡資訊</a></p>
+          </article>
+        </div>
+      </section>
+      <details class="panel"><summary>深入法律說明與真實案件回顧</summary><div id="analysis"></div><h3>法律來源</h3><ul id="sources"></ul></details>
+      <details class="panel"><summary>你的推理紀錄</summary><ul id="summary"></ul></details>
+      <article class="panel ending-panel">
+        <h3>案件結局</h3>
+        <img class="ending-art" src="assets/調查完成.png" alt="牛牛、馬馬和法克完成調查" width="1672" height="941">
+        <div class="quote"><figure class="character-portrait" data-character="牛牛"><img src="assets/牛牛.png" alt="牛牛"></figure><p>「原來我可以保存證據，自己依法主張權益，而不是只等公司決定。」</p></div>
+        <div class="quote"><figure class="character-portrait" data-character="馬馬"><img src="assets/馬馬.png" alt="馬馬"></figure><p>「當牛馬已經夠辛苦了，至少別連自己的權益都不知道。」</p></div>
+        <p>牛牛整理資料，準備申請職災保險並就補償問題尋求協助。</p>
+      </article>
+      <details class="panel"><summary>作品說明</summary><p>本作為勞動法教育遊戲。人物、時間、路線及道具均為虛構，真實裁判另列於深入法律說明。</p></details>
+      <aside class="panel help-card" aria-labelledby="worker-help-title">
+        <h3 id="worker-help-title">牛馬求救小卡</h3>
+        <div class="help-contacts">
+          <div><h4>勞動部｜勞工諮詢申訴專線</h4><a class="help-number" href="tel:1955">1955</a><p><a href="https://www.mol.gov.tw/" target="_blank" rel="noopener noreferrer">勞動部官網</a> · <a href="https://announcement.mol.gov.tw/Contact" target="_blank" rel="noopener noreferrer">官方聯絡資訊</a></p></div>
+          <div><h4>勞工保險局｜保險給付諮詢</h4><a class="help-number" href="tel:+886223961266">02-2396-1266</a> <strong class="help-extension">轉 3666</strong><p><a href="https://www.bli.gov.tw/" target="_blank" rel="noopener noreferrer">勞保局官網</a> · <a href="https://www.bli.gov.tw/0005770.html" target="_blank" rel="noopener noreferrer">官方服務電話</a></p></div>
+        </div>
+      </aside>
+      <div class="lab-result-actions">
+        <button id="restart">重新遊玩</button>
+        <button type="button" id="lab-enter">挑戰職災實驗室</button>
+      </div>
+    </section>
+
+    <section id="lab" class="screen" hidden>
+      <header class="stage-banner section-head">
+        <div class="stage-guide">
+          <figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure>
+          <div><h2 tabindex="-1">法克的職災實驗室</h2><p>換個情境，你還會這樣判斷嗎？</p></div>
+        </div>
+        <p id="lab-progress" role="status">已完成 0/9</p>
+      </header>
+      <p class="lab-assumptions"></p>
+      <div id="lab-list" class="card-grid"></div>
+      <div class="lab-actions"><button type="button" id="lab-exit" class="secondary">返回主遊戲結算</button></div>
+    </section>
+
+    <section id="lab-case" class="screen" hidden>
+      <header class="stage-banner section-head">
+        <div class="stage-guide">
+          <figure class="character-portrait" data-character="法克"><img src="assets/法克.png" alt="法克"></figure>
+          <div><p id="lab-case-number"></p><h2 id="lab-title" tabindex="-1"></h2></div>
+        </div>
+      </header>
+      <article class="panel lab-scenario">
+        <figure class="character-portrait"><img id="lab-character" alt=""></figure>
+        <p id="lab-situation"></p>
+      </article>
+      <form id="lab-form">
+        <fieldset class="card-deck">
+          <legend>你認為這次事故能受到職災保險保障嗎？</legend>
+          <div id="lab-options"></div>
+        </fieldset>
+        <div class="lab-actions">
+          <button type="button" class="secondary" id="lab-back">返回挑戰列表</button>
+          <button type="submit" id="lab-submit">交給法克</button>
+        </div>
+      </form>
+      <div id="lab-answer" hidden>
+        <article class="panel debrief">
+          <h3 id="lab-ai-title" tabindex="-1">法克的回饋</h3>
+          <p id="lab-status" class="offline" role="status"></p>
+          <p id="lab-feedback"></p>
+          <div id="lab-live-sources" hidden><h4>本次檢索引用</h4><ul id="lab-citations"></ul></div>
+        </article>
+        <article class="panel law-card">
+          <h3>固定法律參考解析</h3>
+          <p id="lab-reference"></p>
+          <h4>法律依據</h4><ul id="lab-sources"></ul>
+        </article>
+        <div class="lab-actions">
+          <button type="button" class="secondary" id="lab-next">返回挑戰列表</button>
+          <button type="button" id="lab-finish"><span id="lab-finish-text">挑戰下一題</span> <span id="lab-finish-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="lab-celebration" aria-labelledby="lab-celebration-title">
+    <h2 id="lab-celebration-title">恭喜！挑戰全數完成！</h2>
+    <p class="lab-award">解鎖稱號 <strong>牛馬權益守護者</strong></p>
+    <figure class="lab-celebration-art">
+      <div class="lab-sparkles" aria-hidden="true">
+        <span>✦</span><span>✦</span><span>✦</span>
+        <span></span><span></span><span></span>
+      </div>
+      <img src="assets/牛牛.png" alt="牛牛">
+    </figure>
+    <blockquote class="lab-victory-dialogue">
+      <p>「哇！你居然破解了全部九個職災挑戰！</p>
+      <p>有你這麼懂法律的朋友，以後狐狸經理再想唬弄我，可沒那麼容易了！</p>
+      <p>謝謝你陪我一起成為懂得保護自己的牛馬！」</p>
+    </blockquote>
+    <p class="lab-victory-count"><span aria-hidden="true">🏆</span> 9/9 挑戰達成</p>
+    <form method="dialog"><button autofocus>太棒了！</button></form>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">玩法說明</h2>
+    <ol class="guide-steps"><li><strong>入戲</strong> 跟著牛牛走過加班後的夜晚。</li><li><strong>調查</strong> 收集五份證據，還原時間軸。</li><li><strong>推理</strong> 打出判斷及理由卡，聽法克回饋。</li></ol>
+    <figure class="cast-group"><img src="assets/角色合照.png" alt="牛牛、馬馬、狐狸經理與法克合照" width="1536" height="1024"></figure>
+    <div class="cast">
+      <figure><img src="assets/牛牛.png" alt=""><figcaption><strong>牛牛</strong><span>職場新鮮人</span><p>做事認真，遇到主管卻不太敢說不。</p></figcaption></figure>
+      <figure><img src="assets/馬馬.png" alt=""><figcaption><strong>馬馬</strong><span>資深同事</span><p>嘴上厭世，遇到同事有難就伸手。</p></figcaption></figure>
+      <figure><img src="assets/狐狸經理.png" alt=""><figcaption><strong>狐狸經理</strong><span>部門主管</span><p>把工作要求說得像是大家一起幫忙。</p></figcaption></figure>
+      <figure><img src="assets/法克.png" alt=""><figcaption><strong>法克</strong><span>法律助手</span><p>陪你比對證據，用白話拆解法律問題。</p></figcaption></figure>
+    </div>
+    <form method="dialog"><button>返回首頁</button></form>
+  </dialog>
+  <dialog id="evidence-dialog" aria-labelledby="evidence-title">
+    <div class="section-head evidence-heading">
+      <h2 id="evidence-title"></h2>
+      <button type="button" class="secondary" id="close-evidence" aria-label="關閉證據視窗">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <div id="evidence-content"></div>
+    <div class="actions evidence-actions"><button class="secondary" id="back-book" hidden>返回證據簿</button><button id="collect" hidden>收進證據簿</button></div>
+  </dialog>
+</body>
+</html>

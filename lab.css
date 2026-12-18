@@ -1,0 +1,209 @@
+/* 職災實驗室沿用既有舞台橫幅及推理卡片。 */
+.lab-result-actions, .lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .7rem;
+}
+#lab-progress {
+  flex: none;
+  background: var(--paper);
+  color: var(--sage);
+  border-radius: 1rem;
+  padding: .22rem .7rem;
+  font-weight: 800;
+}
+#lab-enter {
+  position: relative;
+  border-color: var(--edge);
+  box-shadow: 0 3px 0 #783419, 0 0 12px #eca64c55;
+  animation: lab-entry-bounce 1.8s infinite;
+  transition: scale .22s ease, filter .22s ease;
+}
+#lab-enter::before,
+#lab-enter::after {
+  content: "✦" / "";
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: #ffdc81;
+  font-size: .65em;
+  line-height: 1;
+  pointer-events: none;
+  animation: lab-entry-star 1.8s ease-in-out infinite;
+}
+#lab-enter::before { inset-inline-start: .23em; }
+#lab-enter::after { inset-inline-end: .23em; animation-delay: .15s; }
+@media (hover: hover) {
+  #lab-enter:hover:not(:disabled) {
+    scale: 1.035;
+    filter: drop-shadow(0 0 7px #eba34c88);
+  }
+}
+@keyframes lab-entry-bounce {
+  0%, 68%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 3px 0 #783419, 0 0 10px #eca64c55;
+  }
+  28% {
+    transform: translateY(-8px);
+    box-shadow: 0 3px 0 #783419, 0 0 19px #ffc46caa;
+  }
+  0% { animation-timing-function: ease-out; }
+  28% { animation-timing-function: ease-in; }
+}
+@keyframes lab-entry-star {
+  0%, 70%, 100% { opacity: .56; }
+  28% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lab-enter { animation: none; transition: none; }
+  #lab-enter::before, #lab-enter::after { animation: none; }
+  #lab-enter:hover:not(:disabled) { scale: 1; }
+}
+#lab .lab-assumptions { color: var(--muted); }
+#lab-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#lab .lab-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  gap: .6rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 #c39975, 0 7px 9px #62391f1f;
+  padding: .8rem;
+}
+.lab-tile-header { display: flex; align-items: center; gap: .6rem; font-size: 1.12rem; }
+.lab-tile-header img {
+  width: 3rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--cream);
+  border-radius: .55rem;
+}
+.lab-tile-situation { font-weight: 400; }
+.lab-done, .lab-tag { margin-top: auto; font-size: .85rem; color: var(--muted); }
+.lab-done { color: var(--sage); }
+.lab-scenario { display: flex; align-items: center; gap: .8rem; }
+#lab-form, #lab-answer { display: grid; gap: 1rem; }
+#lab-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.45rem, 2vw, .85rem);
+  padding-block-end: .25rem;
+}
+#lab-options label {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .3rem;
+  min-block-size: 4.6rem;
+  padding: .55rem .2rem;
+  text-align: center;
+  background: #fff6e5;
+  border: 2px solid #dcc09d;
+  border-radius: .8rem;
+  box-shadow: 0 3px 0 #d5b58f;
+  cursor: pointer;
+}
+#lab-options svg { width: 1.8rem; height: 1.8rem; color: #965d36; }
+#lab-options input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+#lab-options label:has(input:checked) {
+  background: #f4e1c3;
+  border-color: #965d36;
+  box-shadow: 0 3px 0 #965d36, inset 0 0 0 2px #fff6e5;
+}
+#lab-options label:has(input:focus-visible) { outline: 3px solid #78492d; outline-offset: 2px; }
+#lab-answer .law-card { background: #fff8e9; }
+#lab-answer li + li { margin-top: .45rem; }
+#lab-answer li p { color: var(--muted); font-size: .9rem; }
+@media (max-width: 760px) {
+  #lab-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  #lab-list { grid-template-columns: 1fr; }
+}
+
+#lab-celebration {
+  max-height: 90dvh;
+  text-align: center;
+  border: 2px solid #d6b383;
+  background: radial-gradient(ellipse at top, #fff8dc, var(--paper) 65%);
+  box-shadow: 0 7px 0 #9d6b44, 0 20px 55px #55321a66;
+}
+#lab-celebration h2 { color: #843e25; }
+.lab-award {
+  display: inline-block;
+  margin-top: .65rem;
+  padding: .2rem .85rem;
+  background: #f5dda8;
+  color: #683b20;
+  border-radius: 2rem;
+}
+#lab-celebration .lab-celebration-art {
+  position: relative;
+  margin: .35rem auto;
+  max-width: 360px;
+  isolation: isolate;
+}
+#lab-celebration .lab-celebration-art img {
+  width: clamp(125px, 32vw, 200px);
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin-inline: auto;
+  background: transparent;
+  animation: lab-victory-arrive .7s ease-out both;
+}
+.lab-sparkles {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #f8cd7180, transparent 69%);
+  animation: lab-victory-light 2.3s ease-in-out 2;
+  pointer-events: none;
+}
+.lab-sparkles span {
+  position: absolute;
+  color: #b87925;
+  font-size: 1.3rem;
+  animation: lab-victory-drift 2.3s ease-in-out 2;
+}
+.lab-sparkles span:nth-child(1) { top: 23%; left: 16%; }
+.lab-sparkles span:nth-child(2) { top: 8%; right: 20%; animation-delay: .2s; }
+.lab-sparkles span:nth-child(3) { bottom: 8%; right: 12%; animation-delay: .4s; }
+.lab-sparkles span:nth-child(n+4) { width: .34rem; height: .62rem; border-radius: .12rem; }
+.lab-sparkles span:nth-child(4) { top: 9%; left: 31%; background: #d69a46; }
+.lab-sparkles span:nth-child(5) { bottom: 20%; left: 11%; background: #c98c75; animation-delay: .3s; }
+.lab-sparkles span:nth-child(6) { top: 48%; right: 9%; background: #9aa77d; animation-delay: .5s; }
+.lab-victory-dialogue {
+  margin: .65rem 0;
+  padding: .7rem .95rem;
+  text-align: start;
+  background: #fffaf0;
+  border: 1px solid var(--edge);
+  border-radius: .85rem;
+}
+.lab-victory-count { font-weight: 800; color: #843e25; }
+#lab-celebration form { margin-top: .65rem; }
+@keyframes lab-victory-arrive {
+  0% { opacity: 0; transform: translateY(8px) scale(.94); }
+  65% { opacity: 1; transform: translateY(-5px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes lab-victory-light {
+  50% { opacity: .62; }
+}
+@keyframes lab-victory-drift {
+  50% { transform: translateY(-6px) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lab-celebration .lab-celebration-art img,
+  .lab-sparkles,
+  .lab-sparkles span { animation: none; }
+}
+
